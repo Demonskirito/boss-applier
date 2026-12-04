@@ -1,0 +1,46 @@
+# ============================================
+# Boss 直聘页面选择器 —— 平台改版时只需改这个文件
+# 复制本文件为 selectors.yaml
+# 每个元素可填多个候选选择器，程序会依次尝试，哪个命中用哪个
+# ============================================
+
+# 岗位搜索页 URL 模板，{query} 关键词 {city} 城市码 {page} 页码
+search_url: "https://www.zhipin.com/web/geek/jobs?query={query}&city={city}&page={page}"
+
+# 判断是否已登录：出现这个元素说明登录态有效
+logged_in_marker: ".nav-figure, .user-nav, .header-user, a[href='/web/geek/user'], [class*='user-nav']"
+
+# 登录页「APP扫码登录」标签（多个候选用逗号分隔，依次尝试）
+qr_tab: "text=APP扫码登录, .qrcode-tab, [class*='qrcode-tab'], [class*='scan-login']"
+
+# 登录按钮（未登录时出现）
+login_button: ".btn-login, a.login-link"
+
+# 岗位卡片列表
+job_card: "li.job-card-box, li.job-card-wrapper, .job-card-wrapper, ul.job-list-box > li"
+
+# 卡片内部字段（相对岗位卡片查询）
+card_fields:
+  job_id: "[data-jobid]"
+  title: ".job-name, .job-title"
+  company: ".company-name, .boss-name"
+  salary: ".job-salary, .salary"
+  location: ".company-location, .job-area, .location"
+  hr_name: ""
+  hr_active: ".boss-online-icon, .boss-online, .active-time"
+
+# 「立即沟通」按钮
+contact_button: "button:has-text('立即沟通'), .btn-contact, a:has-text('立即沟通')"
+
+# 聊天输入框
+chat_input: "#chat-input, .chat-input textarea, textarea[placeholder*='输入']"
+
+# 发送按钮
+send_button: "button:has-text('发送'), .btn-send, button[type='submit']"
+
+# 验证码/风控拦截标志（出现这些文字或元素就暂停，等人工处理）
+captcha_markers:
+  - "安全验证"
+  - "滑动验证"
+  - "请输入验证码"
+  - "行为验证"
