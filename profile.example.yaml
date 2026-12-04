@@ -1,0 +1,49 @@
+# ============================================
+# 你的求职画像 —— 复制本文件为 profile.yaml 后修改
+# 这是"专门投你自己简历"的核心：所有个性化内容都在这里
+# ============================================
+
+# 基本信息（用于打招呼语里的自我介绍）
+name: "张三"
+years_experience: 5
+summary: "后端开发，熟悉 Java / Go / Python，做过高并发系统和 AI 应用落地"
+
+# 技能清单，写进 LLM 生成打招呼语的提示词里
+skills:
+  - Java
+  - Spring Boot
+  - Go
+  - Python
+  - LLM / Agent 开发
+  - MySQL / Redis
+
+# 搜索关键词，程序会逐个关键词去 Boss 上搜
+search_queries:
+  - "Java 后端"
+  - "Go 后端"
+  - "AI 应用开发"
+
+# 期望城市（Boss 的城市码，常见值见 README）
+city_code: "100010000"   # 100010000 = 全国
+
+# 筛选条件
+filters:
+  salary_min: 20          # 最低薪资，单位 K；0 表示不限
+  skip_headhunter: true   # 跳过猎头岗位
+  skip_inactive_hr_days: 7  # 跳过 HR 超过 N 天未活跃；0 表示不跳过
+  exclude_keywords:       # JD 或标题命中这些词就跳过
+    - "外包"
+    - "驻场"
+    - "外派"
+  blacklist_companies:    # 永不投递的公司
+    - "某某科技"
+
+# 打招呼语模板（不使用 LLM 时直接用这个）
+# 可用变量：$myname 你的名字 / $name HR 名字 / $company 公司名 / $title 岗位名
+#          $years 年限 / $skills 技能 / $summary 一句话简介
+# 注意：点「立即沟通」时 Boss 会先自动发一条账号预设的默认招呼语，
+#       所以这里别再写"很感兴趣"，写成补充信息更自然。留空 "" = 不发第二条。
+greeting_template: "我是$myname，$summary，跟这个岗位挺对口，方便发份简历给您看看吗？"
+
+# 是否用 LLM 按 JD 个性化生成招呼语（更自然，但需配置 API）
+use_llm: false
